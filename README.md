@@ -22,6 +22,8 @@ This project is a collaboration between human curation and AI implementation.
 
 We stand on the shoulders of giants. All credit for the original DSP concepts and machine designs goes to the original Buzz machine authors.
 
+- **Original Buzz Machines Source Reference:** [Buzztrax/buzzmachines](https://github.com/Buzztrax/buzzmachines)
+
 ### Ported Machines
 
 | Machine Name | Original Author | Description | Status |
