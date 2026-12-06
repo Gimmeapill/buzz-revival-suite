@@ -1,13 +1,13 @@
 #pragma once
 
 #include "Voice.h"
+#include "../../common/PresetBank.h"
 #include <clap/clap.h>
 #include <string>
 #include <vector>
 
 constexpr int MAX_VOICES = 8;
-constexpr int MAX_PRESETS = 64;
-constexpr int kParamCount = 11;
+constexpr int kParamCount = 14;
 constexpr int kParamVolume = 0;
 constexpr int kParamAttack = 1;
 constexpr int kParamDecay = 2;
@@ -19,17 +19,9 @@ constexpr int kParamFRes = 7;
 constexpr int kParamBuzzMode = 8;
 constexpr int kParamMaxVoices = 9;
 constexpr int kParamPreset = 10;
-
-struct PrimiPreset {
-  std::string name;
-  int attack;
-  int decay;
-  int sustain;
-  int release;
-  int pwidth;
-  int fenv;
-  int fres;
-};
+constexpr int kParamSaveOverwrite = 11;
+constexpr int kParamSaveNew = 12;
+constexpr int kParamReloadBank = 13;
 
 class Plugin {
 public:
@@ -52,8 +44,8 @@ public:
   bool stateSave(const clap_ostream_t *stream);
   bool stateLoad(const clap_istream_t *stream);
 
-  const std::vector<PrimiPreset> &getPresets() const { return presets; }
-  void applyPreset(int presetIndex); // 1-based; 0 = Manual
+  const BuzzRevival::PresetBank &presetBank() const { return bank; }
+  void applyPreset(int presetIndex);
 
   static const clap_plugin_descriptor_t descriptor;
 
@@ -66,12 +58,13 @@ private:
   CSaturator busSaturator;
   std::vector<double> mixBus;
 
-  std::vector<PrimiPreset> presets;
-  int currentPreset; // 0 = Manual, 1..N = active preset
+  BuzzRevival::PresetBank bank;
+  int currentPreset;
 
   int findVoice(int note);
   int allocVoice();
-  void loadPresetBank();
+  std::vector<std::pair<std::string, int>> captureCurrentValues() const;
+  void rescanHost(uint32_t flags);
 
   PrimiFun::PrimiParams params;
 };

@@ -1,22 +1,27 @@
 # Buzz Revival Suite
 
-**A Modern Re-imagining of Classic Buzz Machines using AI assistance.**
+**Modern, Standalone CLAP Revivals of Classic Jeskola Buzz Machines.**
 
-[![Vibe Coded](https://img.shields.io/badge/Vibe%20Coded-100%25-blueviolet)](https://github.com/gimmeapill/buzz-revival-suite)
+[![Vibe Coded](https://img.shields.io/badge/Vibe%20Coded-100%25-blueviolet)](https://github.com/Gimmeapill/buzz-revival-suite)
 [![Format: CLAP](https://img.shields.io/badge/Format-CLAP-orange)](https://cleveraudio.org/)
+[![Zero Wrappers](https://img.shields.io/badge/Dependencies-Standalone%20C%2B%2B17-brightgreen)](#architecture)
 
 ## Overview
 
-**Buzz Revival Suite** is a project dedicated to porting and revitalizing classic DSP plugins from the legendary [Buzz Tracker](http://jeskola.net/buzz/) era.
+**Buzz Revival Suite** revitalizes classic synthesizers and drum machines from the legendary [Jeskola Buzz](http://jeskola.net/buzz/) era as native, cross-platform **CLAP** plugins for modern DAWs (Bitwig Studio, REAPER, Ardour, Studio One, FL Studio, etc.).
 
-The goal is to preserve the unique character and sound of these vintage machines while making them available as modern, cross-platform plugins (starting with CLAP) for today's DAWs (Bitwig Studio, Reaper, etc.).
+## Architecture
+
+- **100% Standalone — No `buzzlib`, No Wrappers, No Wine:** None of the plugins in this repository link against `buzzlib`, wrap legacy Windows DLLs, or require Wine. Every machine is compiled directly as a native C++17 CLAP shared library.
+- **Zero OS / GUI Dependencies:** All plugins use standard C++17 + the MIT-licensed CLAP SDK with no X11, GTK, Cocoa, or Win32 GUI dependencies, ensuring full portability across Linux (X11 & Wayland), macOS, and Windows. Every CLAP host renders its own native parameter UI automatically.
+- **High Sample-Rate Ready:** DSP filters, envelopes, and control-rate timers are calibrated to behave consistently from 44.1 kHz through 96 kHz+.
 
 ## "Vibe Coding" & Authorship
 
 This project is a collaboration between human curation and AI implementation.
 
 * **Concept & Curation**: `gimmeapill`
-* **Implementation**: AI-assisted C++17 / CLAP SDK codebase, guided by iterative refinement and audio testing.
+* **Implementation**: AI-assisted C++17 / CLAP codebase, guided by iterative audio testing and refinement.
 
 ## Credits & Acknowledgements
 
@@ -24,41 +29,29 @@ We stand on the shoulders of giants. All credit for the original DSP concepts an
 
 - **Original Buzz Machines Source Reference:** [Buzztrax/buzzmachines](https://github.com/Buzztrax/buzzmachines)
 
-### Ported Machines
+### Ported & Reimplemented Machines
 
-| Machine Name | Original Author | Description | Status |
-| :--- | :--- | :--- | :--- |
-| **FSM KickXP Revival** | **FSM** | Dedicated kick drum synthesizer with pitch envelope and drive. Refined with extended range and clean transient handling. | ✅ Ready |
-| **PrimiFun Revival** | **Geonik (George Nicolaidis)** | Pulse synth with amplitude-driven resonant low-pass filter and bus saturation. Features 4-voice dynamic polyphony (1–8), sample-rate-invariant filter scaling (44.1–96 kHz+), Buzz Hold Mode (ignore MIDI Note-Off), MIDI Program Change, and optional user JSON preset bank (`~/.config/PrimiFun/presets.json`). | ✅ Ready |
-| **Aggressor 303 Revival** | **Oomek** | TB-303 acid bassline synthesizer with bandlimited saw/square oscillators, 3-pole resonant low-pass filter with Oomek's original Q compensation curve, acid clipper, mono legato slide (~60 ms), velocity-triggered accents, 96 kHz sample-rate calibration, MIDI Program Change, and optional user JSON preset bank (`~/.config/Aggressor/presets.json`). | ✅ Ready |
+| Machine Name | Original Author | Type | Description | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **FSM KickXP Revival** | **FSM** | DSP Port | Dedicated kick drum synthesizer with pitch envelope, buzz/click/punch stages, and drive. | ✅ Ready |
+| **PrimiFun Revival** | **Geonik (George Nicolaidis)** | DSP Port | Pulse synth with amplitude-driven resonant low-pass filter and bus saturation. Features 4-voice dynamic polyphony (1–8), 96 kHz filter calibration, Buzz Hold Mode, and Preset Bank. | ✅ Ready |
+| **Aggressor 303 Revival** | **Oomek** | DSP Port | TB-303 acid bassline synth with bandlimited saw/square oscillators, 3-pole resonant LP filter with Oomek's original Q compensation curve, acid clipper, mono legato slide (~60 ms), accents, and Preset Bank. | ✅ Ready |
+| **FSM Infector Revival** | **FSM** | DSP Port | Dual bandlimited oscillator + sub-oscillator synth with 18 original 6th-order filter modes, dual LFOs (17 shapes), Buzz Hold Mode, dynamic polyphony (1–8), and Preset Bank. | ✅ Ready |
+| **WoodOne Revival** | **Bigyo** | **Clean-Sheet Reimplementation** | Clean-sheet physical-modeling reimplementation inspired by Bigyo Wood One (original source unavailable). Combines a noise/pulse + pick-position comb exciter, fractional-delay Karplus-Strong waveguide string with 2-stage all-pass piano dispersion (`Inharmonicity`), and a tunable wooden body resonator. | ✅ Ready |
 
-## User Preset Banks (Optional)
+## Shared Preset Bank & Live Snapshots (`common/PresetBank.h`)
 
-Both **PrimiFun** (`~/.config/PrimiFun/presets.json`) and **Aggressor** (`~/.config/Aggressor/presets.json`) ship with 5 built-in factory presets and can be extended or overridden with a plain JSON file. Presets can be recalled via the **`Preset Bank`** CLAP parameter (`1..N`) or standard **MIDI Program Change (`PC 0..N-1`)**.
+**PrimiFun**, **Aggressor**, **Infector**, and **WoodOne** share a lightweight, zero-dependency JSON preset bank (`common/PresetBank.h`) with built-in factory presets and live snapshot controls exposed as standard CLAP parameters:
 
-### PrimiFun Example (`~/.config/PrimiFun/presets.json`)
+- **`Preset Bank` (`0 = Manual`, `1–64`)** & **MIDI Program Change (`PC 0–63`)** — recall any preset and update host UI knobs.
+- **`Save Overwrite`** — overwrite the active preset slot on disk with current parameters.
+- **`Save As New`** — append current parameters as a new `"Snapshot NN"` preset.
+- **`Reload Bank`** — hot-reload `presets.json` from disk without restarting the DAW.
 
-PrimiFun ships with 5 built-in factory presets (`Buzz Default`, `Feedback Growl`, `Acid Pluck`, `Resonant Lead`, `Deep Drone`).  
-You can override or extend them by placing a plain JSON file at `~/.config/PrimiFun/presets.json`:
-
-```json
-{
-  "presets": [
-    {
-      "name": "My Feedback Patch",
-      "attack": 0,
-      "decay": 42,
-      "sustain": 76,
-      "release": 100,
-      "pulse": 93,
-      "fenv": 5,
-      "res": 128
-    }
-  ]
-}
-```
-
-Presets can be recalled via the **`Preset Bank`** CLAP parameter (`1..N`) or standard **MIDI Program Change (`PC 0..N-1`)**.
+User preset bank locations (auto-created on save):
+- **Linux:** `~/.config/<PluginName>/presets.json`
+- **macOS:** `~/Library/Application Support/BuzzRevival/<PluginName>/presets.json`
+- **Windows:** `%APPDATA%\BuzzRevival\<PluginName>\presets.json`
 
 ## Contributing
 

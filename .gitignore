@@ -10,5 +10,3 @@ build/
 .vscode/
 .DS_Store
 
-# Work-in-progress machines (not ready for release yet)
-FSM_Infector/

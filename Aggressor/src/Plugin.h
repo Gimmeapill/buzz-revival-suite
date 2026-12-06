@@ -1,11 +1,10 @@
 #pragma once
 
 #include "Voice.h"
+#include "../../common/PresetBank.h"
 #include <clap/clap.h>
 #include <string>
 #include <vector>
-
-constexpr int MAX_PRESETS = 64;
 
 enum ParamIds {
   kParamOscType = 0,
@@ -17,19 +16,10 @@ enum ParamIds {
   kParamFineTune,
   kParamVolume,
   kParamPreset,
+  kParamSaveOverwrite,
+  kParamSaveNew,
+  kParamReloadBank,
   kParamCount
-};
-
-struct AggressorPreset {
-  std::string name;
-  int oscType;
-  int cutoff;
-  int resonance;
-  int envMod;
-  int decay;
-  int accentLevel;
-  int fineTune;
-  int volume;
 };
 
 class Plugin {
@@ -51,7 +41,7 @@ public:
   void handleParamValue(const clap_event_param_value_t *event);
   void handleMidi(const clap_event_midi_t *event);
 
-  const std::vector<AggressorPreset> &getPresets() const { return presets; }
+  const BuzzRevival::PresetBank &presetBank() const { return bank; }
   void applyPreset(int presetIndex);
 
   static const clap_plugin_descriptor_t descriptor;
@@ -64,12 +54,13 @@ private:
   Aggressor::Voice voice;
   Aggressor::Parameters params;
 
-  std::vector<int> heldNotes; // Mono-synth legato stack for true 303 slides!
-  std::vector<AggressorPreset> presets;
+  std::vector<int> heldNotes;
+  BuzzRevival::PresetBank bank;
   int currentPreset = 0;
 
   void handleNoteOn(const clap_event_note_t *event);
   void handleNoteOff(const clap_event_note_t *event);
   void updateVoiceParams();
-  void loadPresetBank();
+  std::vector<std::pair<std::string, int>> captureCurrentValues() const;
+  void rescanHost(uint32_t flags);
 };
