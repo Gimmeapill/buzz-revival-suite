@@ -11,5 +11,4 @@ build/
 .DS_Store
 
 # Work-in-progress machines (not ready for release yet)
-Aggressor/
 FSM_Infector/

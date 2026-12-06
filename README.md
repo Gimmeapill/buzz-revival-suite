@@ -30,8 +30,13 @@ We stand on the shoulders of giants. All credit for the original DSP concepts an
 | :--- | :--- | :--- | :--- |
 | **FSM KickXP Revival** | **FSM** | Dedicated kick drum synthesizer with pitch envelope and drive. Refined with extended range and clean transient handling. | ✅ Ready |
 | **PrimiFun Revival** | **Geonik (George Nicolaidis)** | Pulse synth with amplitude-driven resonant low-pass filter and bus saturation. Features 4-voice dynamic polyphony (1–8), sample-rate-invariant filter scaling (44.1–96 kHz+), Buzz Hold Mode (ignore MIDI Note-Off), MIDI Program Change, and optional user JSON preset bank (`~/.config/PrimiFun/presets.json`). | ✅ Ready |
+| **Aggressor 303 Revival** | **Oomek** | TB-303 acid bassline synthesizer with bandlimited saw/square oscillators, 3-pole resonant low-pass filter with Oomek's original Q compensation curve, acid clipper, mono legato slide (~60 ms), velocity-triggered accents, 96 kHz sample-rate calibration, MIDI Program Change, and optional user JSON preset bank (`~/.config/Aggressor/presets.json`). | ✅ Ready |
 
-## PrimiFun User Preset Bank (Optional)
+## User Preset Banks (Optional)
+
+Both **PrimiFun** (`~/.config/PrimiFun/presets.json`) and **Aggressor** (`~/.config/Aggressor/presets.json`) ship with 5 built-in factory presets and can be extended or overridden with a plain JSON file. Presets can be recalled via the **`Preset Bank`** CLAP parameter (`1..N`) or standard **MIDI Program Change (`PC 0..N-1`)**.
+
+### PrimiFun Example (`~/.config/PrimiFun/presets.json`)
 
 PrimiFun ships with 5 built-in factory presets (`Buzz Default`, `Feedback Growl`, `Acid Pluck`, `Resonant Lead`, `Deep Drone`).  
 You can override or extend them by placing a plain JSON file at `~/.config/PrimiFun/presets.json`:
